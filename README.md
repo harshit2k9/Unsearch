@@ -1,27 +1,32 @@
-# UnSearch
+# Unsearch — Visual Discovery
 
-A lightweight Unsplash image-search interface built as a single-page HTML application with Alpine.js and Tailwind CSS.
+A responsive image-search experience powered by the Unsplash Search Photos API.
+
+## Features
+
+- Search photography by keyword.
+- Quick search suggestions for common themes.
+- Responsive masonry-style image gallery.
+- Creator attribution and links to original Unsplash pages.
+- Pagination, loading feedback and readable error states.
+- Lazy-loaded image results.
 
 ## Run locally
 
-1. Clone this repository.
-2. Open `index.html` in a browser, preferably through a local static server.
-3. Enter a search term and use the page controls to browse result pages.
+Serve the repository root with a local static HTTP server and open the local address in a browser.
 
-The app loads Alpine.js and Tailwind CSS from public CDNs and calls the Unsplash Search Photos API directly from the browser.
+## GitHub Pages
+
+The included GitHub Actions workflow deploys the static site from the repository root on pushes to `main`. Search results still require a valid Unsplash API access key and network access.
 
 ## API key and security
 
-The Unsplash access key in this static client is visible to every visitor. Treat it as a **public client credential**, not a secret. Restrict the key to the expected application/domain in the Unsplash developer settings, monitor its usage, and rotate it if it is abused. Never put a private access token or server secret in this file.
+The Unsplash access key is visible in the static client. Treat it as a public client credential, never as a secret. Restrict it to the expected application/domain in Unsplash developer settings, monitor usage and rotate it if abused. For a production product requiring stronger key protection or rate-limit control, put API requests behind a backend or edge function.
 
-For a production application, move the API call behind a small backend/proxy so rate limits, validation, and provider credentials can be managed server-side.
+## Files
 
-## Current scope and limitations
+- `index.html` — page structure, search interface and API integration.
 
-- Search and pagination are client-side.
-- No backend, automated tests, persistent search history, or dedicated loading/error UI is included in the original prototype.
-- Unsplash API availability and its usage policies govern image results.
+## License
 
-## Structure
-
-- `index.html` — markup, Alpine.js component, API request, and result rendering.
+No license is declared.
